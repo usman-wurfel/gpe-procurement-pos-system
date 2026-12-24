@@ -46,12 +46,9 @@
                     <td>GPESaaS</td>
                     <td>It's a standalone application to start subscription business with GPE. It is a multi tenant system and each client will have their separate database. This application comes with free landing page, unlimited custom pages, blog, payment gateway and lots more.</td>
                     <td>
-                        <div class="btn-group">
-                            <a target="_blank" href="https://webexert.com/software/GPE-saas-pos-inventory-saas-php-script" class="btn btn-primary btn-sm" title="GPE Saas"><i class="dripicons-basket"></i> Buy Now</a>&nbsp;&nbsp;
-                            <button type="button" class="btn btn-info btn-sm" data-toggle="modal" data-target="#installSaasModal">
-                                <i class="dripicons-download"></i> Install
-                            </button>
-                        </div>
+                        <button type="button" class="btn btn-info btn-sm" data-toggle="modal" data-target="#installSaasModal">
+                            <i class="dripicons-download"></i> Install
+                        </button>
                     </td>
                 </tr>
                 @endif
@@ -59,91 +56,42 @@
                     <td>GPE{{$isLandlord ? 'SaaS' : ''}} eCommerce</td>
                     <td>Start an eCommerce store and manage all aspects of your eCommerce site from within GPE{{$isLandlord ? 'SaaS' : ''}}. From inventories, customers, deliveries to CMS website, SEO and everything in between!</td>
                     <td>
-                        <div class="btn-group">
                         @php
                         $ecommerceInstalled = $isLandlord
                             ? file_exists(base_path('Modules/Ecommerce'))
                             : in_array('ecommerce', explode(',', $general_setting->modules));
-
-                        $buyNowUrl = $isLandlord
-                            ? 'https://webexert.com/software/ecommerce-addon-for-GPE-pos-saas'
-                            : 'https://webexert.com/software/ecommerce-addon-for-GPE-pos-inventory-management-app';
                         @endphp
-
-                        @if (!$ecommerceInstalled)
-                            <a target="_blank" href="{{ $buyNowUrl }}" class="btn btn-primary btn-sm" title="GPE eCommerce">
-                                <i class="dripicons-basket"></i> Buy Now
-                            </a>&nbsp;&nbsp;
-                            <button type="button" class="btn btn-info btn-sm" data-toggle="modal" data-target="#installeCommerceModal">
-                                <i class="dripicons-download"></i> Install
-                            </button>
-                        @else
-                            <button type="button" class="btn btn-info btn-sm" data-toggle="modal" data-target="#installeCommerceModal">
-                                <i class="dripicons-download"></i> Update
-                            </button>
-                        @endif
-                        </div>
+                        <button type="button" class="btn btn-info btn-sm" data-toggle="modal" data-target="#installeCommerceModal">
+                            <i class="dripicons-download"></i> {{ $ecommerceInstalled ? 'Update' : 'Install' }}
+                        </button>
                     </td>
                 </tr>
                 <tr>
                     <td>GPE{{$isLandlord ? 'SaaS' : ''}} Mobile App</td>
                     <td>GPE{{$isLandlord ? 'SaaS' : ''}} Mobile App - All-in-one mobile POS, inventory, HRM & accounting management app.</td>
                     <td>
-                        <div class="btn-group">
-                            @php
-                            $apiInstalled = $isLandlord
-                                ? file_exists(base_path('app/Http/Controllers/Api'))
-                                : in_array('api', explode(',', $general_setting->modules));
-
-                            $buyNowUrl = $isLandlord
-                                ? 'https://webexert.com/software/GPE-saas-mobile-app'
-                                : 'https://webexert.com/software/GPE-mobile-app-complete-pos-inventory-management-system-hrm-accountingsolution';
-                            @endphp
-
-                            @if (!$apiInstalled)
-                                <a target="_blank" href="{{ $buyNowUrl }}" class="btn btn-primary btn-sm" title="Mobile App - All-in-one mobile POS">
-                                    <i class="dripicons-basket"></i> Buy Now
-                                </a>&nbsp;&nbsp;
-                                <button type="button" class="btn btn-info btn-sm" data-toggle="modal" data-target="#installApiModal">
-                                    <i class="dripicons-download"></i> Install
-                                </button>
-                            @else
-                                <button type="button" class="btn btn-info btn-sm" data-toggle="modal" data-target="#installApiModal">
-                                    <i class="dripicons-download"></i> Update
-                                </button>
-                            @endif
-                        </div>
+                        @php
+                        $apiInstalled = $isLandlord
+                            ? file_exists(base_path('app/Http/Controllers/Api'))
+                            : in_array('api', explode(',', $general_setting->modules));
+                        @endphp
+                        <button type="button" class="btn btn-info btn-sm" data-toggle="modal" data-target="#installApiModal">
+                            <i class="dripicons-download"></i> {{ $apiInstalled ? 'Update' : 'Install' }}
+                        </button>
                     </td>
                 </tr>
                 <tr>
                     <td>GPE{{$isLandlord ? 'SaaS' : ''}} WooCommerce</td>
                     <td>An addon to integrate GPE{{$isLandlord ? 'SaaS' : ''}} with your existing WooCommerce website.</td>
                     <td>
-                        <div class="btn-group">
-                            @php
-                            $woocommerceInstalled = $isLandlord
-                                ? file_exists(base_path('Modules/Woocommerce'))
-                                : in_array('woocommerce', explode(',', $general_setting->modules));
-
-                            $buyNowUrl = $isLandlord
-                                ? 'https://webexert.com/software/woocommerce-addon-for-GPE-saas'
-                                : 'https://webexert.com/software/GPE-woocommerce-addon';
-                            @endphp
-
-                            @if (!$woocommerceInstalled)
-                                <a target="_blank" href="{{ $buyNowUrl }}" class="btn btn-primary btn-sm" title="Point of sale WooCommerce add-on">
-                                    <i class="dripicons-basket"></i> Buy Now
-                                </a>&nbsp;&nbsp;
-                                <button type="button" class="btn btn-info btn-sm" data-toggle="modal" data-target="#installWooCommerceModal">
-                                    <i class="dripicons-download"></i> Install
-                                </button>
-                            @else
-                                <button type="button" class="btn btn-info btn-sm" data-toggle="modal" data-target="#installWooCommerceModal">
-                                    <i class="dripicons-download"></i> Update
-                                </button>
-                            @endif
-
-                        </div>
+                        @php
+                        $woocommerceInstalled = $isLandlord
+                            ? file_exists(base_path('Modules/Woocommerce'))
+                            : in_array('woocommerce', explode(',', $general_setting->modules));
+                        @endphp
+                        <button type="button" class="btn btn-info btn-sm" data-toggle="modal" data-target="#installWooCommerceModal">
+                            <i class="dripicons-download"></i> {{ $woocommerceInstalled ? 'Update' : 'Install' }}
+                        </button>
                     </td>
                 </tr>
             </tbody>
@@ -160,16 +108,8 @@
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
             </div>
             <div class="modal-body">
-                <p class="italic"><small>{{__($db_str.'The field labels marked with * are required input fields')}}.</small></p>
-                <form>
-                    <div class="form-group">
-                        <label>Purchase Code *</label>
-                        {{Form::text('purchase_code',null,array('required' => 'required', 'class' => 'form-control', 'placeholder' => __($db_str.'Type purchase code')))}}
-                    </div>
-                    <div class="form-group">
-                        <input type="submit" value="{{__($db_str.'submit')}}" class="btn btn-primary">
-                    </div>
-                </form>
+                <p>Install this add-on from the local package files.</p>
+                <input type="submit" value="{{__($db_str.'submit')}}" class="btn btn-primary">
             </div>
             {{ Form::close() }}
         </div>
@@ -185,16 +125,8 @@
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
             </div>
             <div class="modal-body">
-                <p class="italic"><small>{{__($db_str.'The field labels marked with * are required input fields')}}.</small></p>
-                <form>
-                    <div class="form-group">
-                        <label>Purchase Code *</label>
-                        {{Form::text('purchase_code',null,array('required' => 'required', 'class' => 'form-control', 'placeholder' => __($db_str.'Type purchase code')))}}
-                    </div>
-                    <div class="form-group">
-                        <input type="submit" value="{{__($db_str.'submit')}}" class="btn btn-primary">
-                    </div>
-                </form>
+                <p>Install this add-on from the local package files.</p>
+                <input type="submit" value="{{__($db_str.'submit')}}" class="btn btn-primary">
             </div>
             {{ Form::close() }}
         </div>
@@ -210,16 +142,8 @@
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
             </div>
             <div class="modal-body">
-                <p class="italic"><small>{{__($db_str.'The field labels marked with * are required input fields')}}.</small></p>
-                <form>
-                    <div class="form-group">
-                        <label>Purchase Code *</label>
-                        {{Form::text('purchase_code',null,array('required' => 'required', 'class' => 'form-control', 'placeholder' => __($db_str.'Type purchase code')))}}
-                    </div>
-                    <div class="form-group">
-                        <input type="submit" value="{{__($db_str.'submit')}}" class="btn btn-primary">
-                    </div>
-                </form>
+                <p>Install this add-on from the local package files.</p>
+                <input type="submit" value="{{__($db_str.'submit')}}" class="btn btn-primary">
             </div>
             {{ Form::close() }}
         </div>
@@ -235,16 +159,8 @@
                 <button type="button" data-dismiss="modal" aria-label="Close" class="close"><span aria-hidden="true"><i class="dripicons-cross"></i></span></button>
             </div>
             <div class="modal-body">
-                <p class="italic"><small>{{__($db_str.'The field labels marked with * are required input fields')}}.</small></p>
-                <form>
-                    <div class="form-group">
-                        <label>Purchase Code *</label>
-                        {{Form::text('purchase_code',null,array('required' => 'required', 'class' => 'form-control', 'placeholder' => __($db_str.'Type purchase code')))}}
-                    </div>
-                    <div class="form-group">
-                        <input type="submit" value="{{__($db_str.'submit')}}" class="btn btn-primary">
-                    </div>
-                </form>
+                <p>Install this add-on from the local package files.</p>
+                <input type="submit" value="{{__($db_str.'submit')}}" class="btn btn-primary">
             </div>
             {{ Form::close() }}
         </div>
@@ -260,6 +176,5 @@
             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
         }
     });
-
 </script>
 @endpush

@@ -7318,14 +7318,14 @@ return array (
   1219 => 
   array (
     'locale' => 'sr',
-    'key' => 'Type envato purchase code for WooCommerce addon',
-    'value' => 'Unesite Envato kod za kupovinu za WooCommerce dodatak',
+    'key' => 'Install WooCommerce addon from local files',
+    'value' => 'Instalirajte WooCommerce dodatak iz lokalnih fajlova',
   ),
   1220 => 
   array (
     'locale' => 'sr',
-    'key' => 'Type envato purchase code for eCommerce addon',
-    'value' => 'Unesite Envato kod za kupovinu za eCommerce dodatak',
+    'key' => 'Install eCommerce addon from local files',
+    'value' => 'Instalirajte eCommerce dodatak iz lokalnih fajlova',
   ),
   1221 => 
   array (
@@ -7564,8 +7564,8 @@ return array (
   1260 => 
   array (
     'locale' => 'sr',
-    'key' => 'Wrong purchase code!',
-    'value' => 'Pogrešan kod za kupovinu!',
+    'key' => 'Add-on could not be installed.',
+    'value' => 'Dodatak nije mogao biti instaliran.',
   ),
   1261 => 
   array (

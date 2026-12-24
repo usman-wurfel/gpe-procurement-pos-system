@@ -7318,14 +7318,14 @@ return array (
   1219 => 
   array (
     'locale' => 'ms',
-    'key' => 'Type envato purchase code for WooCommerce addon',
-    'value' => 'Type envato purchase code for WooCommerce addon',
+    'key' => 'Install WooCommerce addon from local files',
+    'value' => 'Install WooCommerce addon from local files',
   ),
   1220 => 
   array (
     'locale' => 'ms',
-    'key' => 'Type envato purchase code for eCommerce addon',
-    'value' => 'Type envato purchase code for eCommerce addon',
+    'key' => 'Install eCommerce addon from local files',
+    'value' => 'Install eCommerce addon from local files',
   ),
   1221 => 
   array (
@@ -7564,8 +7564,8 @@ return array (
   1260 => 
   array (
     'locale' => 'ms',
-    'key' => 'Wrong purchase code!',
-    'value' => 'Wrong purchase code!',
+    'key' => 'Add-on could not be installed.',
+    'value' => 'Add-on could not be installed.',
   ),
   1261 => 
   array (

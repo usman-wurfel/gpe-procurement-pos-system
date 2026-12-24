@@ -44,9 +44,6 @@ class InvoiceSettingController extends Controller
      */
     public function store(Request $request)
     {
-        if(!env('USER_VERIFIED')) {
-            return redirect()->back()->with('not_permitted', __('db.This feature is disable for demo!'));
-        }
 
         $role = Role::firstOrCreate(['id' => Auth::user()->role_id]);
         if (!$role->hasPermissionTo('invoice_create_edit_delete'))
@@ -94,9 +91,6 @@ class InvoiceSettingController extends Controller
             return true;
         }
 
-        if(!env('USER_VERIFIED')) {
-            return redirect()->back()->with('not_permitted', __('db.This feature is disable for demo!'));
-        }
 
         $request->validate([
             'template_name' => 'required|string|max:255',
@@ -122,10 +116,6 @@ class InvoiceSettingController extends Controller
      */
     public function destroy($id)
     {
-        if(!env('USER_VERIFIED')) {
-            return response()->json(['not_permitted' => __('db.This feature is disable for demo!')]);
-        }
-
         $role = Role::firstOrCreate(['id' => Auth::user()->role_id]);
         if (!$role->hasPermissionTo('invoice_create_edit_delete'))
             return response()->json(['not_permitted' => __('db.Sorry! You are not allowed to access this module')]);

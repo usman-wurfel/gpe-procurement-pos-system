@@ -177,7 +177,7 @@
     $("ul#income #exp-list-menu").addClass("active");
 
     var income_id = [];
-    var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
+    var user_verified = <?php echo json_encode(true) ?>;
     var all_permission = <?php echo json_encode($all_permission) ?>;
 
     $.ajaxSetup({

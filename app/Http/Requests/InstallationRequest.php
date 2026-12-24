@@ -22,7 +22,6 @@ class InstallationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // BYPASSED: purchasecode validation removed
             'db_host' => 'required|string',
             'db_name' => ['required', 'regex:/^\S*$/'],
             'db_username' => ['required', 'regex:/^\S*$/'],

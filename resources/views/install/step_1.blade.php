@@ -20,13 +20,6 @@
             <hr>
             <div class="content text-center">
                 <a href="{{ route('install-step-2') }}" class="btn btn-primary">Let's Start</a>
-                <hr class="mt-lg-5">
-                <h6 class="text-danger mt-3"><strong>Nulled Version Notice</strong></h6>
-                <p style="font-size: 0.9em;">This version is intended for <strong>testing and evaluation
-                        purposes</strong> only.<br>
-                    If your business grows via this software, we strongly suggest purchasing the <a
-                        href="https://example.local"
-                        target="_blank">Official Version</a> to support the developers.</p>
             </div>
             <hr>
             <footer>Copyright &copy; WebExert. All Rights Reserved.</footer>

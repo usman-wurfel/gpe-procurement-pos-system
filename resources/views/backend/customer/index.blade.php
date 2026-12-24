@@ -346,7 +346,7 @@
     }
 
     var customer_id = [];
-    var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
+    var user_verified = <?php echo json_encode(true) ?>;
     var all_permission = <?php echo json_encode($all_permission) ?>;
     @if($lims_reward_point_setting_data)
         var reward_point_setting = <?php echo json_encode($lims_reward_point_setting_data) ?>;

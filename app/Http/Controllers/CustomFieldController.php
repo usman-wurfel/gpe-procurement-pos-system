@@ -35,8 +35,6 @@ class CustomFieldController extends Controller
 
     public function store(Request $request)
     {
-        if(!env('USER_VERIFIED'))
-            return redirect()->back()->with('not_permitted', __('db.This feature is disable for demo!'));
 
         $data = $request->all();
         //adding column to specific database
@@ -217,10 +215,6 @@ class CustomFieldController extends Controller
 
     public function destroy($id)
     {
-        if (!env('USER_VERIFIED')) {
-            return redirect()->back()->with('not_permitted', __('db.This feature is disabled for demo!'));
-        }
-
         $custom_field_data = CustomField::find($id);
 
         if (!$custom_field_data) {

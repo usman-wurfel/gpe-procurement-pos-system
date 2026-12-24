@@ -43,9 +43,7 @@ class HomeController extends Controller
 
 	public function __construct()
     {
-        if(!config('database.connections.GPEsaas_landlord')) {
-            $this->versionUpgradeInfo = $this->isUpdateAvailable();
-        }
+        $this->versionUpgradeInfo = [];
 	}
 
     public function home()
@@ -333,37 +331,7 @@ class HomeController extends Controller
     }
 
     public function versionUpgrade(Request $request) {
-        $versionUpgradeData = [];
-        $versionUpgradeData = $this->versionUpgradeInfo;
-        $version_upgrade_file_url = $this->versionUpgradeFileUrl($request->purchasecode);
-
-        if (!$version_upgrade_file_url) {
-            return redirect()->back()->with('not_permitted', 'Wrong Purchase Code !');
-        }
-
-        try {
-            //Check file is exist
-            $header_array = @get_headers($version_upgrade_file_url);
-            if(!strpos($header_array[0], '200')) {
-                throw new Exception("Something wrong. Please contact with support team.");
-            }
-
-            $this->fileTransferProcess($version_upgrade_file_url);
-
-            if ($versionUpgradeData['latest_version_db_migrate_enable']==true){
-                Artisan::call('migrate');
-                Artisan::call('db:seed');
-            }
-
-            Artisan::call('optimize:clear');
-
-            $this->dataWriteInENVFile('VERSION', $versionUpgradeData['demo_version']);
-
-            return redirect()->back()->with('message', 'Version Upgraded Successfully !!!');
-        }
-        catch(Exception $e) {
-            return redirect()->back()->withErrors($e->getMessage());
-        }
+        return redirect()->back()->with('not_permitted', 'Please upgrade the application manually from your deployment package.');
     }
 
     public function fileTransferProcess($version_upgrade_file_url)

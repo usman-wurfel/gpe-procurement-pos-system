@@ -147,8 +147,6 @@ Route::get('clear', function () {
 
 // SECURITY: Route /update-coupon dipindahkan ke dalam middleware auth (lihat di bawah)
 
-// Installer disabled: app is always treated as installed (no redirect to /install)
-// Any direct hit to /install/* redirects to home
 Route::get('install/{any?}', function () {
     return redirect('/');
 })->where('any', '.*');

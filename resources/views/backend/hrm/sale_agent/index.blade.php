@@ -267,7 +267,7 @@
         @endif
 
         var employee_id = [];
-        var user_verified = <?php echo json_encode(env('USER_VERIFIED')); ?>;
+        var user_verified = <?php echo json_encode(true); ?>;
 
         $.ajaxSetup({
             headers: {

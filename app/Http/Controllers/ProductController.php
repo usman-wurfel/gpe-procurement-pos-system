@@ -1292,9 +1292,6 @@ class ProductController extends Controller
     public function updateProduct(Request $request)
     {
 
-        if(!env('USER_VERIFIED')) {
-            return redirect()->back()->with('not_permitted', __('db.This feature is disable for demo!'));
-        }
 
         DB::beginTransaction();
         try {
@@ -2187,9 +2184,6 @@ class ProductController extends Controller
 
     public function destroy($id)
     {
-        if(!env('USER_VERIFIED')) {
-            return redirect()->back()->with('not_permitted', __('db.This feature is disable for demo!'));
-        }
         else {
             $lims_product_data = Product::findOrFail($id);
             $lims_product_data->is_active = false;

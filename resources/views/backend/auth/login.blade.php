@@ -99,29 +99,6 @@
         </div>
       </div>
 
-      <!-- This section for demo only-->
-      @if(!env('USER_VERIFIED') && !config('database.connections.GPEsaas_landlord'))
-      <div class="switch-theme" id="switch-theme" style="background-color:rgba(255,255,255,0.9);border:1px solid #999;padding:15px;position:fixed;bottom:0px;left:0px;right:0px;z-index:99">
-        <div class="row">
-          <div class="col-md-4 text-center">
-            <div class="" style="font-size:11px;color:#666;margin-bottom:15px">Login as</div>
-            <button data-page="back_admin" data-env=".env" class="btn btn-sm btn-success demo-btn">Admin</button>
-            <button data-page="back_staff" data-env=".env" class="btn btn-sm btn-info demo-btn">Staff</button>
-            <button data-page="back_customer" data-env=".env" class="btn btn-sm btn-dark demo-btn">Customer</button>
-          </div>
-          <div class="col-md-8 text-center">
-            <hr class="d-lg-none d-md-none d-sm-block">
-            <div class="text-center" style="font-size:11px;color:#666;margin-bottom:15px">Premium Add-ons</div>
-            <button data-page="ecom_front" data-env=".env.ecom" class="btn btn-primary btn-sm demo-btn">eCommerce - Frontend</button>
-            <button data-page="back_admin" data-env=".env.ecom" class="btn btn-primary btn-sm demo-btn">eCommerce - Backend</button>
-            <button data-page="back_admin" data-env=".env.wcom" class="btn btn-primary btn-sm demo-btn">WooCommerce</button>
-            <a target="_blank" href="https://webexert.com/software/GPE-saas-pos-inventory-saas-php-script" class="btn btn-primary btn-sm">SAAS</a>
-            <br><br>
-          </div>
-        </div>
-      </div>
-      @endif
-      <!-- This section for demo only-->
     </div>
   </body>
 </html>

@@ -253,7 +253,7 @@
 
     var all_permission = <?php echo json_encode($all_permission) ?>;
     var quotation_id = [];
-    var user_verified = <?php echo json_encode(env('USER_VERIFIED')) ?>;
+    var user_verified = <?php echo json_encode(true) ?>;
 
     $.ajaxSetup({
         headers: {

@@ -28,9 +28,6 @@ class InstallController extends Controller
 
     public function installProcess(InstallationRequest $request)
     {
-        // BYPASSED: Purchase code verification dihilangkan
-        // Langsung proses instalasi tanpa cek license
-
         $envPath = base_path('.env');
         if (!file_exists($envPath))
             return redirect()->back()->withErrors(['errors' => ['.env file does not exist.']]);
@@ -55,21 +52,6 @@ class InstallController extends Controller
                 return redirect()->back()->withErrors(['errors' => [$e->getMessage()]]);
             }
         }
-    }
-
-    protected static function purchaseVerify(string $purchaseCode): object
-    {
-        $post_string = urlencode($purchaseCode);
-        $url = 'https://webexert.com/api/sale-pro-purchase/verify/install/' . $post_string;
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        $result = curl_exec($ch);
-        $response = json_decode($result, false);
-
-        return $response;
-
     }
 
     protected function envSetDatabaseCredentials($request): void
